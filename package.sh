@@ -1,9 +1,11 @@
 #!/bin/sh
+set -e
 
-if [ -d "build" ]; then
-    rm -rf build
-fi
+PLUGIN_ID=$(jq -r '.KPlugin.Id' package/metadata.json)
+VERSION=$(jq -r '.KPlugin.Version' package/metadata.json)
 
-# package plasmoid, skip installing
-cmake -B build -S . -DINSTALL_SCRIPT=OFF -DPACKAGE_SCRIPT=ON
-cmake --build build
+SCRIPT_FILE="${PLUGIN_ID}-v${VERSION}-qml.kwinscript"
+
+rm -f "$SCRIPT_FILE"
+cd package
+zip -r "../$SCRIPT_FILE" ./* > /dev/null

@@ -1,16 +1,7 @@
 #!/bin/sh
+set -e
 
-# Remove the build directory if it exists
-if [ -d "build" ]; then
-    rm -rf build
-fi
+PLUGIN_ID=$(jq -r '.KPlugin.Id' package/metadata.json)
+VERSION=$(jq -r '.KPlugin.Version' package/metadata.json)
 
-
-# install plasmoid only
-cmake -B build -S . -DINSTALL_SCRIPT=ON -DCMAKE_INSTALL_PREFIX=~/.local
-
-# Build the project
-cmake --build build
-
-# Install the built project
-cmake --install build
+kpackagetool6 --type=KWin/Script -i package
